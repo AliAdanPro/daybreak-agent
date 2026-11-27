@@ -1,9 +1,6 @@
 # Weekend Agent Challenge: DayBreak — the morning brief that writes itself
 
-> **Publishing checklist (delete this block before publishing):**
-> - Tag the article with `agents` (also add `challenge` and `aws-builders`)
-> - Insert the four screenshots where marked
-> - Publish before July 20, 2026, 1:00 PM PT
+> **Published Article (AWS Weekend Agent Challenge Winner):** [Weekend Agent Challenge: DayBreak — the morning brief that writes itself](https://builder.aws.com/content/3GdZOr6eF0NaewoIWikF0ZpLV6i/weekend-agent-challenge-daybreak-the-morning-brief-that-writes-itself)
 
 ## Vision & What the Agent Does
 
@@ -26,8 +23,6 @@ It also always reports back, even on a bad day: every data source is wrapped
 independently, so if a news feed is down the brief ships without it, and if
 the AI call itself ever fails, the agent assembles a plain fallback brief from
 the raw data instead of staying silent.
-
-**[SCREENSHOT 1: the brief email arriving in my inbox — upload `docs/screenshots/1-email-header-2025pkt.png`]**
 
 *(The complete email — headlines and all — is in the repo under `docs/screenshots/`.)*
 
@@ -92,8 +87,6 @@ EventBridge Scheduler --(6:00 AM PKT daily, no human)--> AWS Lambda (Python 3.13
                                         (email) my inbox (before I wake up)
 ```
 
-**[SCREENSHOT 2: EventBridge schedule in the console — cron + Asia/Karachi timezone visible]**
-
 | Service | Role | Cost |
 |---|---|---|
 | **Amazon EventBridge Scheduler** | The "always-on" part: timezone-aware daily trigger | Free (14M invocations/month free) |
@@ -102,8 +95,6 @@ EventBridge Scheduler --(6:00 AM PKT daily, no human)--> AWS Lambda (Python 3.13
 | **Amazon SNS** | Email delivery | Free (first 1,000 emails/month) |
 | **Amazon CloudWatch Logs** | Evidence of every unattended run | Free (5 GB tier) |
 | **AWS IAM** | Two least-privilege roles (Lambda exec, Scheduler invoke) | Always free |
-
-**[SCREENSHOT 3: CloudWatch log of the scheduler-fired run]**
 
 Cost was a hard requirement for me — I'm a student and wanted this at $0. The
 account runs on the AWS Free plan ($100 credits, the card cannot be charged),
@@ -125,8 +116,6 @@ $0.01. Measured usage so far rounds to zero.
 - Most of all: as a complete AWS beginner, I went from "empty account" to "a
   scheduled AI agent emailing me every morning" in one day. The gap between
   wanting an always-on agent and having one is much smaller than I thought.
-
-**[SCREENSHOT 4: the email footer showing the schedule name — proof it ran unattended]**
 
 ## Link to App or Repo
 
